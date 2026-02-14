@@ -1,0 +1,686 @@
+{
+	"info": {
+		"_postman_id": "todo-api-collection",
+		"name": "Todo API - Kanban",
+		"description": "API RESTful para gerenciamento de quadros Kanban com colunas e tarefas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Board",
+			"item": [
+				{
+					"name": "Listar todos os quadros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/board",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"board"
+							]
+						},
+						"description": "Retorna a lista de todos os quadros cadastrados"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/board",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "board"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "[\n  {\n    \"id\": \"board-1\",\n    \"name\": \"Projeto A\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Criar novo quadro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Projeto A\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/board",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"board"
+							]
+						},
+						"description": "Cria um novo quadro Kanban"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/board",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "board"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"id\": \"board-1\",\n  \"name\": \"Projeto A\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Atualizar quadro",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Projeto A Atualizado\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/board/{{boardId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"board",
+								"{{boardId}}"
+							]
+						},
+						"description": "Atualiza um quadro existente"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/board/{{boardId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "board", "{{boardId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"id\": \"board-1\",\n  \"name\": \"Projeto A Atualizado\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/board/non-existent",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "board", "non-existent"]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Board not found with id: non-existent\",\n  \"path\": \"/api/v1/board/non-existent\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Deletar quadro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/board/{{boardId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"board",
+								"{{boardId}}"
+							]
+						},
+						"description": "Deleta um quadro existente"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "DELETE",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/board/{{boardId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "board", "{{boardId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"status\": \"ok\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "DELETE",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/board/non-existent",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "board", "non-existent"]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Board not found with id: non-existent\",\n  \"path\": \"/api/v1/board/non-existent\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Column",
+			"item": [
+				{
+					"name": "Listar colunas de um quadro",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/column/from/{{boardId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"column",
+								"from",
+								"{{boardId}}"
+							]
+						},
+						"description": "Retorna a lista de colunas de um quadro específico"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column/from/{{boardId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column", "from", "{{boardId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "[\n  {\n    \"id\": \"column-1\",\n    \"name\": \"A Fazer\",\n    \"position\": 0,\n    \"boardId\": \"board-1\"\n  },\n  {\n    \"id\": \"column-2\",\n    \"name\": \"Fazendo\",\n    \"position\": 1,\n    \"boardId\": \"board-1\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Criar nova coluna",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"A Fazer\",\n  \"position\": 0,\n  \"boardId\": \"{{boardId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/column",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"column"
+							]
+						},
+						"description": "Cria uma nova coluna em um quadro"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"id\": \"column-1\",\n  \"name\": \"A Fazer\",\n  \"position\": 0,\n  \"boardId\": \"board-1\"\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column"]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/column\",\n  \"fieldErrors\": [\n    {\n      \"field\": \"name\",\n      \"message\": \"Name is required\"\n    }\n  ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Atualizar coluna",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"A Fazer Urgente\",\n  \"position\": 0,\n  \"boardId\": \"{{boardId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/column/{{columnId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"column",
+								"{{columnId}}"
+							]
+						},
+						"description": "Atualiza uma coluna existente"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column/{{columnId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column", "{{columnId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"id\": \"column-1\",\n  \"name\": \"A Fazer Urgente\",\n  \"position\": 0,\n  \"boardId\": \"board-1\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column/non-existent",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column", "non-existent"]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Column not found with id: non-existent\",\n  \"path\": \"/api/v1/column/non-existent\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Deletar coluna",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/column/{{columnId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"column",
+								"{{columnId}}"
+							]
+						},
+						"description": "Deleta uma coluna existente"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "DELETE",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column/{{columnId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column", "{{columnId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"status\": \"ok\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "DELETE",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/column/non-existent",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "column", "non-existent"]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Column not found with id: non-existent\",\n  \"path\": \"/api/v1/column/non-existent\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Task",
+			"item": [
+				{
+					"name": "Listar tarefas de uma coluna",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/task/from/{{columnId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"task",
+								"from",
+								"{{columnId}}"
+							]
+						},
+						"description": "Retorna a lista de tarefas de uma coluna específica"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/from/{{columnId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "from", "{{columnId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "[\n  {\n    \"id\": \"task-1\",\n    \"name\": \"Implementar autenticação\",\n    \"position\": 0,\n    \"createdAt\": \"2026-02-05T10:00:00Z\",\n    \"dueDate\": \"2026-02-10T23:59:59Z\",\n    \"completed\": false,\n    \"tags\": [\"backend\", \"segurança\"],\n    \"columnId\": \"column-1\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Criar nova tarefa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Implementar autenticação\",\n  \"position\": 0,\n  \"createdAt\": \"2026-02-05T10:00:00Z\",\n  \"dueDate\": \"2026-02-10T23:59:59Z\",\n  \"completed\": false,\n  \"tags\": [\"backend\", \"segurança\"],\n  \"columnId\": \"{{columnId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/task/from/{{columnId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"task",
+								"from",
+								"{{columnId}}"
+							]
+						},
+						"description": "Cria uma nova tarefa em uma coluna"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/from/{{columnId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "from", "{{columnId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"id\": \"task-1\",\n  \"name\": \"Implementar autenticação\",\n  \"position\": 0,\n  \"createdAt\": \"2026-02-05T10:00:00Z\",\n  \"dueDate\": \"2026-02-10T23:59:59Z\",\n  \"completed\": false,\n  \"tags\": [\"backend\", \"segurança\"],\n  \"columnId\": \"column-1\"\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/from/{{columnId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "from", "{{columnId}}"]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Validation failed\",\n  \"path\": \"/api/v1/task/from/column-1\",\n  \"fieldErrors\": [\n    {\n      \"field\": \"name\",\n      \"message\": \"Name is required\"\n    }\n  ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Atualizar tarefa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Implementar autenticação\",\n  \"position\": 0,\n  \"createdAt\": \"2026-02-05T10:00:00Z\",\n  \"dueDate\": \"2026-02-10T23:59:59Z\",\n  \"completed\": true,\n  \"tags\": [\"backend\", \"segurança\"],\n  \"columnId\": \"{{columnId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/task/{{taskId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"task",
+								"{{taskId}}"
+							]
+						},
+						"description": "Atualiza uma tarefa existente"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/{{taskId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "{{taskId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"id\": \"task-1\",\n  \"name\": \"Implementar autenticação\",\n  \"position\": 0,\n  \"createdAt\": \"2026-02-05T10:00:00Z\",\n  \"dueDate\": \"2026-02-10T23:59:59Z\",\n  \"completed\": true,\n  \"tags\": [\"backend\", \"segurança\"],\n  \"columnId\": \"column-1\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/non-existent",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "non-existent"]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Task not found with id: non-existent\",\n  \"path\": \"/api/v1/task/non-existent\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Deletar tarefa",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/task/{{taskId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"task",
+								"{{taskId}}"
+							]
+						},
+						"description": "Deleta uma tarefa existente"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "DELETE",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/{{taskId}}",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "{{taskId}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"status\": \"ok\"\n}"
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "DELETE",
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/task/non-existent",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "task", "non-existent"]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"body": "{\n  \"timestamp\": \"2026-02-05T10:00:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Task not found with id: non-existent\",\n  \"path\": \"/api/v1/task/non-existent\"\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "boardId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "columnId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "taskId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
