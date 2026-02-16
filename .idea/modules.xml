@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/todo.iml" filepath="$PROJECT_DIR$/.idea/todo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/todo-api/todo-api.iml" filepath="$PROJECT_DIR$/todo-api/todo-api.iml" />
     </modules>
   </component>
 </project>
